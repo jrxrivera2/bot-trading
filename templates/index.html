@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SMT Trading Bot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="dashboard">
+
+    <header class="topbar">
+      <h1><span class="icon">▣</span> SMT Trading Bot</h1>
+      <div class="topbar-right">
+        <span id="bot-state" class="badge badge-on">Activo</span>
+        <button id="btn-pause" class="btn">⏸ Pausar</button>
+        <button id="btn-start" class="btn">▷ Iniciar</button>
+        <button class="btn">⚙ Config</button>
+      </div>
+    </header>
+
+    <p class="status-line">
+      <span class="dot"></span>
+      <span id="status-msg">Monitoreando mercado</span> —
+      Sesión: <strong id="status-session">-</strong>
+      <span id="clock" class="clock">--:--:--</span>
+    </p>
+
+    <section>
+      <h2>Métricas de riesgo</h2>
+      <div class="metrics">
+        <div class="card">
+          <p class="card-title">Capital disponible</p>
+          <p class="card-value capital">$<span id="m-capital">0</span></p>
+        </div>
+        <div class="card">
+          <p class="card-title">Drawdown hoy</p>
+          <p class="card-value drawdown"><span id="m-drawdown">0</span>%</p>
+          <div class="bar"><div id="m-drawdown-bar" class="bar-fill"></div></div>
+        </div>
+        <div class="card">
+          <p class="card-title">Trades hoy</p>
+          <p class="card-value"><span id="m-trades">0</span> / <span id="m-trades-max">3</span></p>
+        </div>
+        <div class="card">
+          <p class="card-title">Riesgo por trade</p>
+          <p class="card-value"><span id="m-risk">0</span>%</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Operaciones activas</h2>
+      <div id="open-trades" class="signals"></div>
+    </section>
+
+    <section>
+      <h2>Señales detectadas</h2>
+      <div id="signals" class="signals"></div>
+    </section>
+
+    <section>
+      <h2>Historial reciente</h2>
+      <div id="closed-trades" class="signals"></div>
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
